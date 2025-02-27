@@ -1,5 +1,5 @@
 # Riner
-This repository provides the official implementation of our CVPR 2025 submission, *"Unsupervised Multi-Parameter Inverse Solving for Reducing Ring Artifacts in 3D X-Ray CBCT"*.
+This repository provides the official implementation of our preprint, *"Unsupervised Multi-Parameter Inverse Solving for Reducing Ring Artifacts in 3D X-Ray CBCT"*.
 
 ![image](gif/fig_method.png)  
 *Fig. 1: Overview of the proposed Riner model.*
