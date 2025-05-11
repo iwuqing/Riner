@@ -1,5 +1,5 @@
 # Riner
-This repository provides the official implementation of our CVPR 2025 submission, *"Unsupervised Multi-Parameter Inverse Solving for Reducing Ring Artifacts in 3D X-Ray CBCT"*.
+This repository provides the official implementation of our NeurIPS 2025 submission, *"Unsupervised Multi-Parameter Inverse Solving for Reducing Ring Artifacts in 3D X-Ray CBCT"*.
 
 ![image](gif/fig_method.png)  
 *Fig. 1: Overview of the proposed Riner model.*
@@ -70,7 +70,7 @@ For the 10 samples (`./data/proj_noise.nii`), the quantitative results are as fo
 |--------------|------------|-------------|
 | FBP          | 11.70±2.04 | 0.403±0.095 |
 | Restormer    | 36.85±1.68 | 0.951±0.012 |
-| Riner (Ours) | **38.97±1.44** | **0.972±0.006** |
+| Riner (Ours) | **39.19±1.40** | **0.974±0.005** |
 
 ## 6. Others
 

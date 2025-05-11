@@ -15,12 +15,13 @@
 		"num_sample_ray": 2,
 		"lr_decay_epoch": 1000,
 		"lr_decay_coefficient": 0.5,
-		"batch_size": 40
+		"batch_size": 40,
+		"lam": 1.0e-2
 	},
 	"encoding": {
 		"otype": "Grid",
 		"type": "Hash",
-		"n_levels": 16,
+		"n_levels": 10,
 		"n_features_per_level": 8,
 		"log2_hashmap_size": 18,
 		"base_resolution": 2,

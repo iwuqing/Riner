@@ -16,7 +16,6 @@ def train(config, index):
     # -----------------------
     in_path = config["file"]["in_dir"]
     proj_path = '{}/proj_noise.nii'.format(in_path)
-    def_mask_path = '{}/def_mask.nii'.format(in_path)
     mask = sitk.GetArrayFromImage(sitk.ReadImage('{}/mask.nii'.format(in_path)))[index]
     h, w, size_detector = config["file"]["h"], config["file"]["w"], config["file"]["size_detector"]
     d1, d2 = config["file"]["d1"], config["file"]["d2"]
@@ -26,6 +25,7 @@ def train(config, index):
     # training hyper-parameters
     # -----------------------
     lr = config["train"]["lr"]
+    lam = config["train"]["lam"]
     gpu = config["train"]["gpu"]
     epoch = config["train"]["epoch"]
     save_epoch = config["train"]["save_epoch"]
@@ -45,14 +45,17 @@ def train(config, index):
     scheduler = lr_scheduler.StepLR(optimizer, step_size=lr_decay_epoch, gamma=lr_decay_coefficient)
 
     c_m_init = np.ones(shape=(num_det, ))
-    est_model = model.response_estimator(c_m=c_m_init, c_m_train=True).to(device)
-    optimizer_est = torch.optim.Adam(params=est_model.parameters(), lr=lr)
+    b_m_init = np.ones(shape=(num_det, ))
+    est_model = model.response_estimator(c_m=c_m_init, b_m=b_m_init, c_m_train=True, b_m_train=True).to(device)
+    optimizer_est = torch.optim.Adam(
+        [{'params': est_model.c_m, 'lr': lr},
+         {'params': est_model.b_m, 'lr': lr*2}])
 
     # data loader
     # -----------------------
     train_loader = data.DataLoader(
         dataset=dataset.TrainData(dis=dis, src_dis=d1, det_dis=d2, pro_path=proj_path,
-                                  imaging_center=[0, 0], def_path=def_mask_path,
+                                  imaging_center=[0, 0],
                                   num_sample=num_sample_ray, size_detector=size_detector, index=index),
         batch_size=batch_size,
         shuffle=True,
@@ -67,17 +70,16 @@ def train(config, index):
     for e in loop_tqdm:
         network.train()
         loss_log = 0
-        for i, (det_id, ray, proj, def_mask) in enumerate(train_loader):
+        for i, (det_id, ray, proj) in enumerate(train_loader):
             ray = ray.to(device).float().view(-1, 2)   # (batch_size*num_sample_ray*2*SOD, 2)
             proj = proj.to(device).float()  # (batch_size, num_sample_ray)
-            def_mask = def_mask.to(device).float()  # (batch_size, num_sample_ray)
-            c_m_pre = est_model(det_id)  # (batch_size, num_sample_ray)
+            c_m_pre, b_m_pre = est_model(det_id)  # (batch_size, num_sample_ray)
             # (batch_size*num_sample_ray*2*SOD)
             intensity_pre = network(ray).view(-1, num_sample_ray,  int(dis/(size_detector/2))).float()
             # forward model
             proj_pre = torch.sum(intensity_pre, dim=2) - torch.log(c_m_pre)  # (batch_size, num_sample_ray)
             # calculate loss
-            loss = dc_loss(proj_pre*def_mask, def_mask*proj.to(proj_pre.dtype))
+            loss = dc_loss(proj_pre*b_m_pre, b_m_pre*proj.to(proj_pre.dtype)) - lam*torch.sum(b_m_pre**2)
             # backward
             optimizer.zero_grad()
             optimizer_est.zero_grad()
@@ -98,6 +100,7 @@ def train(config, index):
                     img_pre = img_pre.float().cpu().detach().numpy()[kx:kx + h, ky:ky + w]
                     img_pre = np.rot90(img_pre, k=-1) * mask
 
-                    c_m_pre = est_model.c_m.view(-1, ).float().cpu().detach().numpy()
+                    c_m_pre_out = est_model.c_m.view(-1, ).float().cpu().detach().numpy()
+                    b_m_pre_out = torch.sigmoid(est_model.b_m).view(-1, ).float().cpu().detach().numpy()
 
-    return img_pre, c_m_pre
+    return img_pre, c_m_pre_out, b_m_pre_out
