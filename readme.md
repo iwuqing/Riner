@@ -1,5 +1,9 @@
 # Riner
+<<<<<<< HEAD
 This repository provides the official implementation of our NeurIPS 2025 submission, *"Unsupervised Multi-Parameter Inverse Solving for Reducing Ring Artifacts in 3D X-Ray CBCT"*.
+=======
+This repository provides the official implementation of our preprint, *"Unsupervised Multi-Parameter Inverse Solving for Reducing Ring Artifacts in 3D X-Ray CBCT"*.
+>>>>>>> 05436a308d98808846545a4a73185ec484da3f66
 
 ![image](gif/fig_method.png)  
 *Fig. 1: Overview of the proposed Riner model.*
