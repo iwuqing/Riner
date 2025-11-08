@@ -1,6 +1,6 @@
 # Riner
 
-This repository provides the official implementation of our AAAI 2026 submission, *"Unsupervised Multi-Parameter Inverse Solving for Reducing Ring Artifacts in 3D X-Ray CBCT"*.
+This repository provides the official implementation of our AAAI 2026 paper, *"Unsupervised Multi-Parameter Inverse Solving for Reducing Ring Artifacts in 3D X-Ray CBCT"*.
 
 
 ![image](gif/fig_method.png)  
