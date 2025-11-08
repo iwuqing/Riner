@@ -77,3 +77,15 @@ For the 10 samples (`./data/proj_noise.nii`), the quantitative results are as fo
 ## 6. Others
 
 NIFTI files (`.nii`) can be viewed using ITK-SNAP software, available for free download at: [ITK-SNAP Download Page](http://www.itksnap.org/pmwiki/pmwiki.php?n=Downloads.SNAP4)
+
+## 7. Citation
+
+If you find our work useful in your research, please cite:
+```
+@article{wu2024unsupervised,
+  title={Unsupervised Multi-Parameter Inverse Solving for Reducing Ring Artifacts in 3D X-Ray CBCT},
+  author={Wu, Qing and Wei, Hongjiang and Yu, Jingyi and Zhang, Yuyao},
+  journal={arXiv preprint arXiv:2412.05853},
+  year={2024}
+}
+```
